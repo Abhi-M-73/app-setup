@@ -1,18 +1,22 @@
-import React from "react";
 import { View, TextInput, Text, StyleSheet } from "react-native";
 
-// We pass value and onChangeText as props so the parent can control them
-export default function MyInput({ label, value, onChangeText, ...props }) {
+export default function MyInput({ label, iconName: IconComponent, value, onChangeText, ...props }) {
     return (
         <View style={styles.container}>
             {label && <Text style={styles.label}>{label}</Text>}
-            <TextInput
-                style={styles.input}
-                value={value}
-                onChangeText={onChangeText}
-                placeholderTextColor="#999"
-                {...props}
-            />
+
+            <View style={styles.inputWrapper}>
+                {IconComponent && (
+                    <IconComponent size={20} color="#4A7057" style={styles.iconStyle} />
+                )}
+                <TextInput
+                    style={[styles.input, { paddingLeft: IconComponent ? 45 : 15 }]}
+                    value={value}
+                    onChangeText={onChangeText}
+                    placeholderTextColor="#9ca3af"
+                    {...props}
+                />
+            </View>
         </View>
     );
 }
@@ -23,18 +27,28 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     label: {
-        marginBottom: 5,
+        marginBottom: 8,
         fontSize: 14,
         fontWeight: '600',
-        color: '#333',
+        color: '#2D4B37',
+    },
+    inputWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        position: 'relative',
+    },
+    iconStyle: {
+        position: 'absolute',
+        left: 15,
+        zIndex: 1,
     },
     input: {
-        height: 50,
-        borderWidth: 1,
-        borderColor: '#ddd',
-        borderRadius: 8,
-        paddingHorizontal: 15,
-        backgroundColor: '#fff',
-        fontSize: 16,
+        flex: 1,
+        height: 55,
+        backgroundColor: '#f1f8f3', // Halka greenish tint jaisa design mein tha
+        borderRadius: 12,
+        fontSize: 15,
+        color: '#333',
+        borderWidth: 0,
     },
 });
