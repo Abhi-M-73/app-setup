@@ -1,19 +1,20 @@
-import { View, TextInput, Text, StyleSheet } from "react-native";
+import { View, TextInput, StyleSheet } from "react-native";
 
 export default function MyInput({ label, iconName: IconComponent, value, onChangeText, ...props }) {
     return (
         <View style={styles.container}>
-            {label && <Text style={styles.label}>{label}</Text>}
+            {/* {label && <Text style={styles.label}>{label}</Text>} */}
 
             <View style={styles.inputWrapper}>
                 {IconComponent && (
-                    <IconComponent size={20} color="#4A7057" style={styles.iconStyle} />
+                    <IconComponent size={20} color="#fff" style={styles.iconStyle} />
                 )}
                 <TextInput
                     style={[styles.input, { paddingLeft: IconComponent ? 45 : 15 }]}
                     value={value}
                     onChangeText={onChangeText}
-                    placeholderTextColor="#9ca3af"
+                    placeholderTextColor="#fff"
+                    underlineColorAndroid="transparent"
                     {...props}
                 />
             </View>
@@ -30,7 +31,6 @@ const styles = StyleSheet.create({
         marginBottom: 8,
         fontSize: 14,
         fontWeight: '600',
-        color: '#2D4B37',
     },
     inputWrapper: {
         flexDirection: 'row',
@@ -45,10 +45,11 @@ const styles = StyleSheet.create({
     input: {
         flex: 1,
         height: 55,
-        backgroundColor: '#f1f8f3', // Halka greenish tint jaisa design mein tha
+        // backgroundColor: '#f1f8f3', // Halka greenish tint jaisa design mein tha
         borderRadius: 12,
         fontSize: 15,
-        color: '#333',
-        borderWidth: 0,
+        color: '#fff',
+        borderWidth: 1,
+        borderColor: '#fff',
     },
 });

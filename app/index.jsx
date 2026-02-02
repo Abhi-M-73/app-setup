@@ -6,12 +6,11 @@ export default function Index() {
   return (
     <ImageBackground
       // source={require("../assets/images/background.png")} // Ensure you save the bg image here
-      source={{ uri: 'https://i.pinimg.com/736x/70/39/f1/7039f1dbb0d70d14ac1fa6b234aa5913.jpg' }}
+      source={{ uri: 'https://i.pinimg.com/1200x/f2/5d/c1/f25dc1b49d4e41b98c16ba825099583b.jpg' }}
       className="flex-1"
       resizeMode="cover"
     >
       <SafeAreaView className="flex-1">
-        {/* Main Content Container */}
         <View className="flex-1 items-center justify-center px-10">
           <Text className="text-4xl font-bold text-white text-center">
             Welcome Back!
@@ -21,9 +20,8 @@ export default function Index() {
           </Text>
         </View>
 
-        {/* Bottom Navigation Toggle */}
         <View className="flex-row items-center justify-center pb-10">
-          <View className="flex-row bg-slate-900/40 rounded-full p-1 w-80 overflow-hidden">
+          <View className="flex-row bg-white/20 rounded-full p-1 w-80 overflow-hidden">
             <Link href="/(auth)/login" asChild>
               <TouchableOpacity className="flex-1 py-4 items-center">
                 <Text className="text-white font-semibold">Sign in</Text>
@@ -32,7 +30,7 @@ export default function Index() {
 
             <Link href="/(auth)/register" asChild>
               <TouchableOpacity className="flex-1 py-4 items-center bg-white rounded-full shadow-lg">
-                <Text className="text-blue-600 font-bold">Sign up</Text>
+                <Text className="text-black font-bold">Sign up</Text>
               </TouchableOpacity>
             </Link>
           </View>
